@@ -1,0 +1,39 @@
+{
+  "name": "healthcare-test-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple BDD tests (plain English features). See TEAM_GUIDE.md for non-developers.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "pretest": "node scripts/security-check.mjs && node scripts/static-code-security-scan.mjs",
+    "test": "cucumber-js --profile default",
+    "test:smoke": "cucumber-js --profile smoke",
+    "test:parallel": "cucumber-js --profile parallel",
+    "test:no-security-gate": "cucumber-js --profile default",
+    "steps:list": "node scripts/list-steps.mjs",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "security:audit": "npm audit --audit-level=high",
+    "security:audit-ci": "npm audit --audit-level=high --omit=dev",
+    "security:check": "node scripts/security-check.mjs",
+    "security:static-code": "node scripts/static-code-security-scan.mjs",
+    "prepare:test-data": "npx --yes ts-node --transpile-only scripts/generate-sample-workbook.ts",
+    "playwright:install": "node node_modules/playwright/cli.js install chromium --with-deps",
+    "team-guide": "node -e \"console.log('Open TEAM_GUIDE.md for a short how-to for the whole team.')\"",
+    "postinstall": "node scripts/security-check.mjs"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "playwright": "^1.49.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  },
+  "overrides": {}
+}

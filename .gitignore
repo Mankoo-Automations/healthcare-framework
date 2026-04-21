@@ -1,0 +1,13 @@
+node_modules/
+dist/
+reports/
+.env
+*.log
+playwright-report/
+test-results/
+.DS_Store
+._*
+**/._*
+coverage/
+test-data/*.xlsx
+!test-data/.gitkeep
